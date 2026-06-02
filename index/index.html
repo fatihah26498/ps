@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELOQUENCE — Organisasi Public Speaking Intra Kampus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f1117;
+    --ink-muted: #4a4d5a;
+    --ink-light: #8a8e9b;
+    --paper: #faf9f6;
+    --paper-warm: #f3f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8d89a;
+    --gold-dark: #8a6a1e;
+    --red: #c0392b;
+    --border: rgba(15,17,23,0.12);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(250,249,246,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--ink-muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-dark); }
+  .nav-cta {
+    background: var(--ink); color: var(--paper) !important;
+    padding: 0.55rem 1.4rem; border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-dark) !important; color: var(--paper) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 50%; height: 100%;
+    background: var(--paper-warm);
+    z-index: 0;
+  }
+  .hero-text { position: relative; z-index: 1; padding-right: 4rem; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold-dark);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 2rem; height: 1px; background: var(--gold);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold-dark); }
+  .hero-desc {
+    font-size: 1.05rem; line-height: 1.75; color: var(--ink-muted);
+    max-width: 480px; margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ink); color: var(--paper);
+    padding: 0.85rem 2rem; border-radius: 2px;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-dark); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1.5px solid var(--ink); color: var(--ink);
+    padding: 0.85rem 2rem; border-radius: 2px;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--paper); transform: translateY(-1px); }
+
+  .hero-visual { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; }
+  .hero-quote-block {
+    background: var(--ink); color: var(--paper);
+    padding: 3rem; max-width: 420px;
+    position: relative;
+  }
+  .hero-quote-block::before {
+    content: '\201C';
+    font-family: var(--serif); font-size: 8rem;
+    color: var(--gold); opacity: 0.3;
+    position: absolute; top: -1.5rem; left: 1.5rem;
+    line-height: 1;
+  }
+  .hero-quote-text {
+    font-family: var(--serif); font-size: 1.4rem;
+    font-style: italic; line-height: 1.5;
+    margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .hero-quote-author { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light); }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 1px; background: var(--border);
+    margin-top: 4rem; border: 1px solid var(--border);
+  }
+  .hero-stat {
+    background: var(--paper); padding: 1.5rem;
+    text-align: center;
+  }
+  .hero-stat-num {
+    font-family: var(--serif); font-size: 2.2rem;
+    color: var(--gold-dark); line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+  .hero-stat-label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-light); }
+
+  /* SECTION BASE */
+  section { padding: 6rem 4rem; }
+  .section-eyebrow {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold-dark);
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .section-eyebrow::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: var(--serif); font-size: clamp(2rem,3.5vw,3rem);
+    line-height: 1.1; margin-bottom: 1rem;
+  }
+  .section-sub { font-size: 1rem; line-height: 1.75; color: var(--ink-muted); max-width: 560px; }
+
+  /* ABOUT */
+  .about { background: var(--paper); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-manifesto {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--gold);
+    padding: 2.5rem;
+    margin-top: 2rem;
+  }
+  .about-manifesto p {
+    font-family: var(--serif); font-size: 1.15rem;
+    font-style: italic; line-height: 1.7; color: var(--ink);
+  }
+  .about-pillars { display: flex; flex-direction: column; gap: 1.5rem; }
+  .pillar { display: flex; gap: 1.25rem; align-items: flex-start; }
+  .pillar-num {
+    font-family: var(--serif); font-size: 2.5rem; color: var(--gold-light);
+    line-height: 1; flex-shrink: 0; width: 2.5rem; text-align: center;
+  }
+  .pillar-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem; letter-spacing: 0.03em; }
+  .pillar-desc { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6; }
+
+  /* PROGRAMS */
+  .programs { background: var(--ink); color: var(--paper); }
+  .programs .section-eyebrow { color: var(--gold-light); }
+  .programs .section-eyebrow::before { background: var(--gold); }
+  .programs .section-title { color: var(--paper); }
+  .programs .section-sub { color: rgba(250,249,246,0.6); }
+  .programs-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(255,255,255,0.08); margin-top: 3rem; border: 1px solid rgba(255,255,255,0.08); }
+  .program-card { background: var(--ink); padding: 2rem; transition: background 0.25s; }
+  .program-card:hover { background: #1c1f2b; }
+  .program-icon {
+    width: 2.5rem; height: 2.5rem; border: 1.5px solid var(--gold);
+    border-radius: 2px; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+    font-family: var(--serif); font-size: 1rem; color: var(--gold);
+    font-style: italic;
+  }
+  .program-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.6rem; color: var(--paper); }
+  .program-desc { font-size: 0.875rem; color: rgba(250,249,246,0.55); line-height: 1.65; }
+  .program-tag {
+    display: inline-block; margin-top: 1rem;
+    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid var(--gold-dark); padding: 0.25rem 0.6rem;
+  }
+
+  /* EVENTS */
+  .events { background: var(--paper-warm); }
+  .events-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+  .events-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .event-card {
+    background: var(--paper); border: 1px solid var(--border);
+    padding: 1.75rem; position: relative; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .event-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(15,17,23,0.1); }
+  .event-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--gold);
+  }
+  .event-date {
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold-dark); font-weight: 600; margin-bottom: 0.75rem;
+  }
+  .event-title { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 0.6rem; line-height: 1.3; }
+  .event-desc { font-size: 0.875rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1rem; }
+  .event-meta { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .event-badge {
+    font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.2rem 0.6rem; border-radius: 1px;
+  }
+  .badge-open { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+  .badge-soon { background: #fff8e1; color: #f57f17; border: 1px solid #ffe082; }
+  .badge-closed { background: #fce4ec; color: #c62828; border: 1px solid #f48fb1; }
+
+  /* PENGURUS */
+  .pengurus { background: var(--paper); }
+  .team-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem; margin-top: 3rem; }
+  .member-card { text-align: center; }
+  .member-avatar {
+    width: 100px; height: 100px; border-radius: 50%;
+    margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 1.75rem;
+    background: var(--paper-warm); border: 2px solid var(--gold-light);
+    color: var(--gold-dark);
+    position: relative;
+  }
+  .member-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.2rem; }
+  .member-role {
+    font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--gold-dark); margin-bottom: 0.35rem;
+  }
+  .member-prodi { font-size: 0.8rem; color: var(--ink-light); }
+
+  /* TESTIMONI */
+  .testimoni { background: var(--paper-warm); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+  .testi-card {
+    background: var(--paper); padding: 2rem;
+    border: 1px solid var(--border); position: relative;
+  }
+  .testi-quote-mark {
+    font-family: var(--serif); font-size: 4rem; color: var(--gold-light);
+    line-height: 0.8; margin-bottom: 1rem; display: block;
+  }
+  .testi-text { font-size: 0.9rem; line-height: 1.7; color: var(--ink-muted); margin-bottom: 1.25rem; font-style: italic; }
+  .testi-author { font-weight: 600; font-size: 0.85rem; }
+  .testi-role { font-size: 0.75rem; color: var(--ink-light); }
+
+  /* GABUNG / CTA */
+  .gabung {
+    background: var(--ink); color: var(--paper);
+    text-align: center; padding: 6rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .gabung::before {
+    content: 'SPEAK';
+    font-family: var(--serif); font-size: 20vw;
+    color: rgba(255,255,255,0.03);
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    white-space: nowrap; pointer-events: none;
+  }
+  .gabung .section-title { color: var(--paper); max-width: 600px; margin: 0 auto 1rem; }
+  .gabung p { color: rgba(250,249,246,0.6); max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.75; }
+  .gabung-form {
+    display: flex; gap: 0; max-width: 480px; margin: 0 auto 1.5rem;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .gabung-form input {
+    flex: 1; padding: 0.9rem 1.25rem;
+    background: rgba(255,255,255,0.05); border: none; outline: none;
+    color: var(--paper); font-family: var(--sans); font-size: 0.9rem;
+  }
+  .gabung-form input::placeholder { color: rgba(250,249,246,0.35); }
+  .gabung-form button {
+    padding: 0.9rem 1.5rem; background: var(--gold);
+    border: none; cursor: pointer; color: var(--ink);
+    font-family: var(--sans); font-size: 0.8rem;
+    font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .gabung-form button:hover { background: var(--gold-light); }
+  .gabung-note { font-size: 0.75rem; color: rgba(250,249,246,0.35); }
+
+  /* FOOTER */
+  footer {
+    background: #080a0e; color: rgba(250,249,246,0.5);
+    padding: 3rem 4rem;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; align-items: start;
+  }
+  .footer-brand { }
+  .footer-logo { font-family: var(--serif); font-size: 1.3rem; color: var(--paper); margin-bottom: 0.75rem; }
+  .footer-logo span { color: var(--gold); }
+  .footer-tagline { font-size: 0.825rem; line-height: 1.6; }
+  .footer-col h4 { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--paper); margin-bottom: 1rem; }
+  .footer-col a, .footer-col p { display: block; font-size: 0.825rem; color: rgba(250,249,246,0.5); text-decoration: none; margin-bottom: 0.5rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--gold-light); }
+  .footer-bottom { background: #080a0e; border-top: 1px solid rgba(255,255,255,0.06); padding: 1.25rem 4rem; display: flex; justify-content: space-between; font-size: 0.775rem; color: rgba(250,249,246,0.3); }
+  .social-links { display: flex; gap: 0.75rem; margin-top: 1rem; }
+  .social-link {
+    width: 32px; height: 32px; border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(250,249,246,0.5); text-decoration: none; font-size: 0.75rem;
+    transition: all 0.2s;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* DIVIDER */
+  .divider { width: 3rem; height: 2px; background: var(--gold); margin: 1.5rem 0; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.25s; }
+  .delay-3 { animation-delay: 0.4s; }
+  .delay-4 { animation-delay: 0.55s; }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+    .hero::before { display: none; }
+    .hero-text { padding-right: 0; }
+    .hero-visual { margin-top: 2rem; }
+    .about-grid, .team-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .programs-grid, .events-grid, .testi-grid { grid-template-columns: 1fr; }
+    section { padding: 4rem 1.5rem; }
+    footer { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+    .footer-bottom { padding: 1rem 1.5rem; flex-direction: column; gap: 0.5rem; }
+    .gabung { padding: 4rem 1.5rem; }
+    .hero-stats { grid-template-columns: repeat(3,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">ELOQ<span>U</span>ENCE</a>
+  <ul class="nav-links">
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#program">Program</a></li>
+    <li><a href="#kegiatan">Kegiatan</a></li>
+    <li><a href="#pengurus">Pengurus</a></li>
+    <li><a href="#gabung" class="nav-cta">Daftar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="beranda">
+  <div class="hero-text">
+    <div class="hero-eyebrow fade-up">Organisasi Intra Kampus</div>
+    <h1 class="fade-up delay-1">Suara yang <em>Menggerakkan</em> Dunia</h1>
+    <p class="hero-desc fade-up delay-2">ELOQUENCE adalah organisasi public speaking mahasiswa yang membentuk pemimpin komunikatif, berkarakter, dan berdampak — satu pidato pada satu waktu.</p>
+    <div class="hero-actions fade-up delay-3">
+      <a href="#gabung" class="btn-primary">Bergabung Sekarang</a>
+      <a href="#program" class="btn-outline">Lihat Program</a>
+    </div>
+    <div class="hero-stats fade-up delay-4">
+      <div class="hero-stat">
+        <div class="hero-stat-num">120+</div>
+        <div class="hero-stat-label">Anggota Aktif</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">48</div>
+        <div class="hero-stat-label">Event per Tahun</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">17</div>
+        <div class="hero-stat-label">Prestasi Lomba</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual fade-up delay-2">
+    <div class="hero-quote-block">
+      <p class="hero-quote-text">"The art of communication is the language of leadership."</p>
+      <div class="hero-quote-author">— James Humes</div>
+    </div>
+  </div>
+</section>
+
+<!-- TENTANG -->
+<section class="about" id="tentang">
+  <div class="about-grid">
+    <div>
+      <div class="section-eyebrow">Tentang Kami</div>
+      <h2 class="section-title">Lebih dari Sekadar Berbicara</h2>
+      <div class="divider"></div>
+      <p class="section-sub">ELOQUENCE berdiri di atas keyakinan bahwa setiap mahasiswa memiliki suara yang berharga. Kami hadir untuk mengasah, menguatkan, dan mengarahkan suara itu agar memberi dampak nyata.</p>
+      <div class="about-manifesto">
+        <p>Kami percaya bahwa kemampuan berbicara di depan umum bukan bakat bawaan — ia adalah keterampilan yang dipelajari, dilatih, dan diperkuat melalui komunitas yang saling mendukung.</p>
+      </div>
+    </div>
+    <div class="about-pillars">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <div>
+          <div class="pillar-title">Visi</div>
+          <div class="pillar-desc">Menjadi organisasi public speaking terdepan yang melahirkan pemimpin komunikatif dan berkarakter di lingkungan kampus dan masyarakat.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <div>
+          <div class="pillar-title">Misi</div>
+          <div class="pillar-desc">Memfasilitasi pelatihan komunikasi terstruktur, kompetisi bergengsi, dan jaringan mahasiswa yang kuat lintas fakultas dan angkatan.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <div>
+          <div class="pillar-title">Nilai</div>
+          <div class="pillar-desc">Keberanian, Integritas, Inklusivitas, Keunggulan. Empat pilar yang menjadi fondasi setiap langkah ELOQUENCE.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <div>
+          <div class="pillar-title">Afiliasi</div>
+          <div class="pillar-desc">Tergabung dalam Badan Eksekutif Mahasiswa (BEM) dan berkoordinasi langsung dengan Wakil Rektor Bidang Kemahasiswaan.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section class="programs" id="program">
+  <div class="section-eyebrow">Program Unggulan</div>
+  <h2 class="section-title" style="color:#faf9f6;">Kurikulum Pembentukan</h2>
+  <p class="section-sub">Setiap program dirancang untuk membangun kompetensi komunikasi dari akar hingga puncak — dari keberanian berbicara hingga memimpin audiens.</p>
+  <div class="programs-grid">
+    <div class="program-card">
+      <div class="program-icon">I</div>
+      <div class="program-title">Impromptu Speaking</div>
+      <div class="program-desc">Latihan berbicara spontan tanpa persiapan. Melatih ketajaman berpikir, kepercayaan diri, dan adaptasi cepat terhadap topik apa pun.</div>
+      <span class="program-tag">Mingguan</span>
+    </div>
+    <div class="program-card">
+      <div class="program-icon">D</div>
+      <div class="program-title">Debate Workshop</div>
+      <div class="program-desc">Sesi debat terstruktur dengan format Asian Parliamentary. Mengasah kemampuan argumentasi, riset, dan retorika yang tajam.</div>
+      <span class="program-tag">2× Bulan</span>
+    </div>
+    <div class="program-card">
+      <div class="program-icon">P</div>
+      <div class="program-title">Persuasive Oratory</div>
+      <div class="program-desc">Kelas pidato persuasif dengan teknik storytelling, gestur, dan vokal. Belajar dari orasi-orasi bersejarah yang mengubah dunia.</div>
+      <span class="program-tag">Bulanan</span>
+    </div>
+    <div class="program-card">
+      <div class="program-icon">M</div>
+      <div class="program-title">Master of Ceremony</div>
+      <div class="program-desc">Pelatihan MC profesional untuk acara formal dan semi-formal. Pelajari protokol, scripting, dan penguasaan panggung.</div>
+      <span class="program-tag">Per Semester</span>
+    </div>
+    <div class="program-card">
+      <div class="program-icon">L</div>
+      <div class="program-title">Leadership Speech</div>
+      <div class="program-desc">Kelas khusus untuk calon pemimpin organisasi. Memadukan komunikasi strategis dengan kepemimpinan yang autentik.</div>
+      <span class="program-tag">Triwulan</span>
+    </div>
+    <div class="program-card">
+      <div class="program-icon">C</div>
+      <div class="program-title">Competition Prep</div>
+      <div class="program-desc">Program intensif persiapan lomba pidato, debat, dan MC tingkat regional hingga nasional dengan mentoring dari alumni berprestasi.</div>
+      <span class="program-tag">Situasional</span>
+    </div>
+  </div>
+</section>
+
+<!-- KEGIATAN -->
+<section class="events" id="kegiatan">
+  <div class="events-header">
+    <div>
+      <div class="section-eyebrow">Agenda & Kegiatan</div>
+      <h2 class="section-title">Yang Akan Datang</h2>
+    </div>
+    <a href="#" class="btn-outline" style="font-size:0.8rem; padding:0.6rem 1.25rem;">Lihat Semua →</a>
+  </div>
+  <div class="events-grid">
+    <div class="event-card">
+      <div class="event-date">Sabtu, 14 Juni 2026</div>
+      <div class="event-title">Open Recruitment Anggota Baru 2026</div>
+      <div class="event-desc">Daftarkan diri kamu dan jadilah bagian dari komunitas orator terbaik kampus. Gratis, terbuka untuk semua jurusan.</div>
+      <div class="event-meta">
+        <span class="event-badge badge-open">Pendaftaran Dibuka</span>
+        <span class="event-badge badge-open">Gratis</span>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-date">Sabtu, 21 Juni 2026</div>
+      <div class="event-title">Workshop: Storytelling for Impact</div>
+      <div class="event-desc">Workshop intensif seharian bersama praktisi komunikasi profesional. Pelajari struktur narasi yang membekas di ingatan pendengar.</div>
+      <div class="event-meta">
+        <span class="event-badge badge-soon">Segera</span>
+        <span class="event-badge badge-open">Terbuka Umum</span>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-date">Sabtu, 5 Juli 2026</div>
+      <div class="event-title">ELOQUENCE Championship 2026</div>
+      <div class="event-desc">Kompetisi pidato dan debat antar mahasiswa tingkat universitas. Rebut trofi bergengsi dan beasiswa senilai jutaan rupiah.</div>
+      <div class="event-meta">
+        <span class="event-badge badge-soon">Pendaftaran 15 Jun</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PENGURUS -->
+<section class="pengurus" id="pengurus">
+  <div class="section-eyebrow">Pengurus Inti</div>
+  <h2 class="section-title">Digerakkan oleh Mereka</h2>
+  <p class="section-sub">Tim pengurus ELOQUENCE 2025/2026 — mahasiswa berdedikasi yang percaya pada kekuatan suara untuk mengubah dunia.</p>
+  <div class="team-grid">
+    <div class="member-card">
+      <div class="member-avatar">AR</div>
+      <div class="member-name">Ahmad Rizky F.</div>
+      <div class="member-role">Ketua Umum</div>
+      <div class="member-prodi">Ilmu Komunikasi '23</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar">SK</div>
+      <div class="member-name">Siti Khairunnisa</div>
+      <div class="member-role">Wakil Ketua</div>
+      <div class="member-prodi">Hukum '23</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar">DP</div>
+      <div class="member-name">Dimas Pratama</div>
+      <div class="member-role">Kadiv Program</div>
+      <div class="member-prodi">Manajemen '24</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar">NR</div>
+      <div class="member-name">Nadira Rahayu</div>
+      <div class="member-role">Kadiv Humas</div>
+      <div class="member-prodi">Psikologi '24</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar">FH</div>
+      <div class="member-name">Fajar Hidayat</div>
+      <div class="member-role">Kadiv Kompetisi</div>
+      <div class="member-prodi">Teknik Informatika '23</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar">AW</div>
+      <div class="member-name">Aulia Widya</div>
+      <div class="member-role">Bendahara</div>
+      <div class="member-prodi">Akuntansi '24</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar">RP</div>
+      <div class="member-name">Rizal Permana</div>
+      <div class="member-role">Kadiv Media</div>
+      <div class="member-prodi">Desain Komunikasi '24</div>
+    </div>
+    <div class="member-card">
+      <div class="member-avatar">ML</div>
+      <div class="member-name">Maya Lestari</div>
+      <div class="member-role">Sekretaris</div>
+      <div class="member-prodi">Sastra Indonesia '23</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section class="testimoni">
+  <div class="section-eyebrow">Kata Mereka</div>
+  <h2 class="section-title">Suara dari Anggota</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <span class="testi-quote-mark">"</span>
+      <p class="testi-text">Dulu saya gemetar setiap kali diminta presentasi. Setelah 3 bulan di ELOQUENCE, saya justru mencari kesempatan untuk berbicara. Transformasi luar biasa.</p>
+      <div class="testi-author">Bintang Aurellio</div>
+      <div class="testi-role">Anggota 2024, Teknik Sipil</div>
+    </div>
+    <div class="testi-card">
+      <span class="testi-quote-mark">"</span>
+      <p class="testi-text">Saya menang debat tingkat provinsi berkat latihan intensif bersama divisi kompetisi ELOQUENCE. Komunitas ini benar-benar mendukung pertumbuhan kita.</p>
+      <div class="testi-author">Rara Setiawati</div>
+      <div class="testi-role">Anggota 2023, Ilmu Politik</div>
+    </div>
+    <div class="testi-card">
+      <span class="testi-quote-mark">"</span>
+      <p class="testi-text">ELOQUENCE mengajarkan saya bahwa komunikasi yang baik adalah fondasi dari kepemimpinan. Sekarang saya lebih percaya diri memimpin tim di luar kampus.</p>
+      <div class="testi-author">Hafidz Maulana</div>
+      <div class="testi-role">Alumni 2022, Kedokteran</div>
+    </div>
+  </div>
+</section>
+
+<!-- GABUNG -->
+<section class="gabung" id="gabung">
+  <div class="section-eyebrow" style="justify-content:center; color:var(--gold-light);">
+    <span style="display:block;width:2rem;height:1px;background:var(--gold);"></span>
+    Bergabung
+  </div>
+  <h2 class="section-title" style="font-family:var(--serif); font-size:clamp(2rem,3.5vw,3rem); line-height:1.1; margin-bottom:1rem;">Mulai Perjalananmu <br>Bersama Kami</h2>
+  <p>Tinggalkan emailmu dan kami akan menghubungi kamu dengan informasi pendaftaran dan jadwal orientasi anggota baru.</p>
+  <div class="gabung-form">
+    <input type="email" placeholder="Email kampus kamu...">
+    <button onclick="handleDaftar()">Daftar →</button>
+  </div>
+  <p class="gabung-note">Terbuka untuk semua mahasiswa aktif. Tidak dipungut biaya apapun.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="footer-logo">ELOQ<span>U</span>ENCE</div>
+    <p class="footer-tagline">Organisasi Public Speaking Intra Kampus.<br>Membentuk orator, membangun pemimpin.</p>
+    <div class="social-links">
+      <a href="#" class="social-link">IG</a>
+      <a href="#" class="social-link">TT</a>
+      <a href="#" class="social-link">YT</a>
+      <a href="#" class="social-link">LI</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Navigasi</h4>
+    <a href="#tentang">Tentang Kami</a>
+    <a href="#program">Program</a>
+    <a href="#kegiatan">Kegiatan</a>
+    <a href="#pengurus">Pengurus</a>
+    <a href="#gabung">Bergabung</a>
+  </div>
+  <div class="footer-col">
+    <h4>Program</h4>
+    <a href="#">Impromptu Speaking</a>
+    <a href="#">Debate Workshop</a>
+    <a href="#">Persuasive Oratory</a>
+    <a href="#">MC Training</a>
+    <a href="#">Competition Prep</a>
+  </div>
+  <div class="footer-col">
+    <h4>Kontak</h4>
+    <p>Gedung Student Center Lt. 2</p>
+    <p>Kampus Universitas</p>
+    <a href="mailto:eloquence@univ.ac.id">eloquence@univ.ac.id</a>
+    <a href="https://wa.me/6281234567890">WhatsApp</a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2026 ELOQUENCE — Organisasi Public Speaking Intra Kampus</span>
+  <span>Dibuat dengan ❤ oleh Tim Media ELOQUENCE</span>
+</div>
+
+<script>
+function handleDaftar() {
+  const input = document.querySelector('.gabung-form input');
+  const val = input.value.trim();
+  if (!val || !val.includes('@')) {
+    input.style.borderBottom = '2px solid #c0392b';
+    input.placeholder = 'Masukkan email yang valid...';
+    return;
+  }
+  input.style.borderBottom = '2px solid #c9a84c';
+  input.value = '';
+  input.placeholder = '✓ Berhasil! Cek email kamu.';
+  document.querySelector('.gabung-form button').textContent = '✓ Dikirim';
+  document.querySelector('.gabung-form button').style.background = '#2e7d32';
+}
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.event-card, .program-card, .member-card, .testi-card, .pillar').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
